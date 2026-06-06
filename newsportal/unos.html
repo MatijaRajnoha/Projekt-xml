@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unos vijesti — HRvijesti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <a href="index.html" class="logo">HR<span>vijesti</span><em>:</em></a>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">početna</a>
+      <a href="kategorija.html?cat=politika" class="nav-link">politika</a>
+      <a href="kategorija.html?cat=kultura" class="nav-link">kultura</a>
+      <a href="kategorija.html?cat=sport" class="nav-link">sport</a>
+      <a href="administracija.html" class="nav-link active">administracija</a>
+    </nav>
+  </div>
+</header>
+
+<main class="form-page">
+  <h1>Unos nove vijesti</h1>
+
+  <form action="skripta.php" method="POST" enctype="multipart/form-data" name="unosVijesti">
+
+    <div class="form-item">
+      <label for="title">Naslov vijesti</label>
+      <input type="text" name="title" id="title" class="form-field-textual" autocomplete="off">
+    </div>
+
+    <div class="form-item">
+      <label for="about">Kratki sadržaj vijesti (do 50 znakova)</label>
+      <textarea name="about" id="about" rows="3"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="content">Sadržaj vijesti</label>
+      <textarea name="content" id="content" rows="8"></textarea>
+    </div>
+
+    <div class="form-item">
+      <label for="pphoto">Slika</label>
+      <input type="file" name="pphoto" id="pphoto" accept="image/jpg,image/jpeg,image/png,image/gif">
+    </div>
+
+    <div class="form-item">
+      <label for="category">Kategorija vijesti</label>
+      <select name="category" id="category">
+        <option value="politika">Politika</option>
+        <option value="kultura">Kultura</option>
+        <option value="sport">Sport</option>
+        <option value="europa">Europske vijesti</option>
+      </select>
+    </div>
+
+    <div class="form-item">
+      <label>
+        <input type="checkbox" name="archive" id="archive">
+        &nbsp;Spremiti u arhivu (vijest neće biti vidljiva na stranici)
+      </label>
+    </div>
+
+    <div class="form-buttons">
+      <button type="reset" class="btn btn-outline">Poništi</button>
+      <button type="submit" class="btn" id="slanje">Prihvati</button>
+    </div>
+
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="index.html" class="logo footer-logo">HR<span>vijesti</span><em>:</em></a>
+    <p class="footer-copy">Copyright &copy; HRvijesti d.o.o. Sva prava pridržana.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('slanje').addEventListener('click', function(event) {
+  var valid = true;
+
+  var title = document.getElementById('title').value.trim();
+  if (title.length === 0) {
+    document.getElementById('title').style.borderColor = 'red';
+    valid = false;
+  } else {
+    document.getElementById('title').style.borderColor = '';
+  }
+
+  var about = document.getElementById('about').value.trim();
+  if (about.length === 0) {
+    document.getElementById('about').style.borderColor = 'red';
+    valid = false;
+  } else {
+    document.getElementById('about').style.borderColor = '';
+  }
+
+  var content = document.getElementById('content').value.trim();
+  if (content.length === 0) {
+    document.getElementById('content').style.borderColor = 'red';
+    valid = false;
+  } else {
+    document.getElementById('content').style.borderColor = '';
+  }
+
+  if (!valid) {
+    event.preventDefault();
+    alert('Molimo ispunite sva obavezna polja!');
+  }
+});
+</script>
+
+</body>
+</html>

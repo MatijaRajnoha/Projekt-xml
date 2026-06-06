@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registracija — HRvijesti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .error-msg { color: #c0392b; font-size: 12px; margin-top: 4px; display: none; }
+  .field-error input, .field-error textarea { border-color: #c0392b !important; }
+  .field-ok input, .field-ok textarea { border-color: #27ae60 !important; }
+  .success-box {
+    background: #eafaf1;
+    border: 1px solid #27ae60;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #1e8449;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <a href="index.html" class="logo">HR<span>vijesti</span><em>:</em></a>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">početna</a>
+      <a href="kategorija.html?cat=politika" class="nav-link">politika</a>
+      <a href="kategorija.html?cat=kultura" class="nav-link">kultura</a>
+      <a href="kategorija.html?cat=sport" class="nav-link">sport</a>
+      <a href="administracija.html" class="nav-link">administracija</a>
+    </nav>
+  </div>
+</header>
+
+<main class="form-page">
+  <h1>Registracija korisnika</h1>
+
+  <div class="success-box" id="successBox">
+    Korisnik je uspješno registriran! <a href="administracija.html">Prijavite se ovdje.</a>
+  </div>
+
+  <form action="registracija.php" method="POST" name="registracija" id="regForm">
+
+    <div class="form-item" id="field-ime">
+      <label for="ime">Ime</label>
+      <input type="text" name="ime" id="ime">
+      <p class="error-msg" id="err-ime">Unesite ime!</p>
+    </div>
+
+    <div class="form-item" id="field-prezime">
+      <label for="prezime">Prezime</label>
+      <input type="text" name="prezime" id="prezime">
+      <p class="error-msg" id="err-prezime">Unesite prezime!</p>
+    </div>
+
+    <div class="form-item" id="field-username">
+      <label for="username">Korisničko ime</label>
+      <input type="text" name="username" id="username" autocomplete="off">
+      <p class="error-msg" id="err-username">Unesite korisničko ime!</p>
+    </div>
+
+    <div class="form-item" id="field-pass">
+      <label for="pass">Lozinka</label>
+      <input type="password" name="pass" id="pass">
+      <p class="error-msg" id="err-pass">Lozinke nisu iste ili su prazne!</p>
+    </div>
+
+    <div class="form-item" id="field-passRep">
+      <label for="passRep">Ponovite lozinku</label>
+      <input type="password" name="passRep" id="passRep">
+      <p class="error-msg" id="err-passRep">Lozinke nisu iste!</p>
+    </div>
+
+    <div class="form-buttons">
+      <button type="reset" class="btn btn-outline">Poništi</button>
+      <button type="submit" class="btn" id="regBtn">Registriraj se</button>
+    </div>
+
+  </form>
+
+  <p style="margin-top: 20px; font-size: 13px; color: #666;">
+    Već imate račun? <a href="administracija.html" style="color: #c0392b;">Prijavite se</a>
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="index.html" class="logo footer-logo">HR<span>vijesti</span><em>:</em></a>
+    <p class="footer-copy">Copyright &copy; HRvijesti d.o.o. Sva prava pridržana.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('regBtn').addEventListener('click', function(event) {
+    var valid = true;
+
+    function check(fieldId, errId, condition) {
+      var field = document.getElementById('field-' + fieldId);
+      var err = document.getElementById('err-' + errId);
+      if (condition) {
+        field.classList.add('field-error');
+        field.classList.remove('field-ok');
+        err.style.display = 'block';
+        valid = false;
+      } else {
+        field.classList.remove('field-error');
+        field.classList.add('field-ok');
+        err.style.display = 'none';
+      }
+    }
+
+    var ime = document.getElementById('ime').value.trim();
+    var prezime = document.getElementById('prezime').value.trim();
+    var username = document.getElementById('username').value.trim();
+    var pass = document.getElementById('pass').value;
+    var passRep = document.getElementById('passRep').value;
+
+    check('ime', 'ime', ime.length === 0);
+    check('prezime', 'prezime', prezime.length === 0);
+    check('username', 'username', username.length === 0);
+    check('pass', 'pass', pass.length === 0 || pass !== passRep);
+    check('passRep', 'passRep', passRep.length === 0 || pass !== passRep);
+
+    if (!valid) {
+      event.preventDefault();
+    } else {
+      // Demo: show success without actual PHP
+      event.preventDefault();
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+/* =====================================================
+   HRvijesti — style.css
+   ===================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --red: #c0392b;
+  --red-dark: #962d22;
+  --gray-50: #f8f7f5;
+  --gray-100: #edece8;
+  --gray-300: #c8c7c2;
+  --gray-500: #888880;
+  --gray-700: #44443f;
+  --text: #1a1a18;
+  --muted: #666660;
+  --nav-height: 52px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-300);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  height: var(--nav-height);
+}
+
+.logo {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  color: var(--black);
+  flex-shrink: 0;
+}
+
+.logo span { color: var(--black); }
+.logo em { color: var(--red); font-style: normal; font-weight: 700; font-size: 32px; }
+
+.main-nav {
+  display: flex;
+  gap: 0;
+}
+
+.nav-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gray-700);
+  padding: 0 20px;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--black);
+  border-bottom-color: var(--red);
+}
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+
+.site-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+/* =====================================================
+   CATEGORY SECTION
+   ===================================================== */
+
+.category-section {
+  margin-bottom: 56px;
+}
+
+.category-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--black);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--black);
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   ARTICLE GRID
+   ===================================================== */
+
+.articles-row {
+  display: grid;
+  gap: 20px;
+}
+
+.articles-row.five-col {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.articles-row.four-col {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.articles-row.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* =====================================================
+   ARTICLE CARD
+   ===================================================== */
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: opacity 0.15s;
+}
+
+.article-card a:hover { opacity: 0.85; }
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--gray-100);
+  flex-shrink: 0;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.article-card a:hover .card-img img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: 10px 0 0;
+  flex: 1;
+}
+
+.card-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.card-text {
+  font-family: 'Source Serif 4', serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* =====================================================
+   ARTICLE PAGE (clanak.html)
+   ===================================================== */
+
+.article-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.article-header {
+  max-width: 760px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.article-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--red);
+}
+
+.article-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+
+.article-meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.article-meta span { display: flex; align-items: center; gap: 4px; }
+
+.article-hero {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 12px;
+  aspect-ratio: 16/7;
+  overflow: hidden;
+  background: var(--gray-100);
+}
+
+.article-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-caption {
+  text-align: center;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.article-body {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.article-summary {
+  font-family: 'Source Serif 4', serif;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gray-700);
+  line-height: 1.65;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.article-content {
+  font-family: 'Source Serif 4', serif;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.article-content p { margin-bottom: 20px; }
+.article-content h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 36px 0 14px;
+  color: var(--black);
+}
+
+/* =====================================================
+   CATEGORY PAGE (kategorija.html)
+   ===================================================== */
+
+.category-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.category-page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--black);
+}
+
+/* =====================================================
+   FORM / ADMIN PAGES
+   ===================================================== */
+
+.form-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.form-page h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 36px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--black);
+}
+
+.form-item {
+  margin-bottom: 22px;
+}
+
+.form-item label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+
+.form-item input[type="text"],
+.form-item input[type="password"],
+.form-item input[type="email"],
+.form-item textarea,
+.form-item select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--gray-300);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-item input:focus,
+.form-item textarea:focus,
+.form-item select:focus {
+  border-color: var(--black);
+}
+
+.form-item textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  padding: 10px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--black);
+  background: var(--black);
+  color: var(--white);
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover { background: var(--gray-700); border-color: var(--gray-700); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--black);
+}
+
+.btn-outline:hover { background: var(--gray-50); }
+
+.btn-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.btn-danger:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+/* =====================================================
+   ADMIN TABLE
+   ===================================================== */
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  margin-top: 32px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--gray-50);
+  border-bottom: 2px solid var(--gray-300);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gray-700);
+}
+
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: top;
+}
+
+.admin-table tr:hover td { background: var(--gray-50); }
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.badge-sport { background: #e3f2fd; color: #1565c0; }
+.badge-politika { background: #fce4ec; color: #ad1457; }
+.badge-kultura { background: #f3e5f5; color: #7b1fa2; }
+
+/* =====================================================
+   LOGIN
+   ===================================================== */
+
+.login-box {
+  max-width: 440px;
+  margin: 80px auto;
+  padding: 0 24px;
+}
+
+.login-box h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 32px;
+}
+
+.login-box .form-item input {
+  width: 100%;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer {
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-300);
+  padding: 28px 24px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-logo { font-size: 20px; }
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .articles-row.five-col { grid-template-columns: repeat(3, 1fr); }
+  .articles-row.four-col { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .header-inner { gap: 16px; }
+  .nav-link { padding: 0 10px; font-size: 12px; }
+  .articles-row.five-col,
+  .articles-row.four-col,
+  .articles-row.three-col { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .articles-row.five-col,
+  .articles-row.four-col,
+  .articles-row.three-col { grid-template-columns: 1fr; }
+  .main-nav { display: none; }
+}
